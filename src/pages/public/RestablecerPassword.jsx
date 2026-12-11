@@ -143,7 +143,7 @@ function RestablecerPassword() {
 
       setSuccess(true)
 
-      await supabase.auth.signOut()
+      await supabase.auth.signOut({ scope: 'local' })
     } catch (err) {
       console.error(
         'Error al restablecer contraseña:',

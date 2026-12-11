@@ -5,7 +5,7 @@ function AttendantLayout({ children }) {
   const navigate = useNavigate()
 
   const handleLogout = async () => {
-    const { error } = await supabase.auth.signOut()
+    const { error } = await supabase.auth.signOut({ scope: 'local' })
 
     if (error) {
       console.error('Error al cerrar sesión:', error)

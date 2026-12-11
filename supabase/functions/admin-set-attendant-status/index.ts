@@ -1,11 +1,11 @@
 import "@supabase/functions-js/edge-runtime.d.ts";
 import { withSupabase } from "@supabase/server";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 const MARCADOR_DESACTIVACION = "ecocanje_attendant_disabled";
 const MARCADOR_BAN = "ecocanje_attendant_banned_until";
 const DURACION_BAN = "876000h";
-type SupabaseAdminClient = ReturnType<typeof createClient>;
+type SupabaseAdminClient = SupabaseClient;
 type AuthUser = {
   id: string;
   email?: string | null;
@@ -558,6 +558,10 @@ async function reactivarEncargado(admin: SupabaseAdminClient, usuarioId: string)
       return respuestaError("El encargado no tiene una asignación histórica que pueda recuperarse.", 409);
     }
     asignacion = activa.row;
+  }
+
+  if (asignacion.punto_acopio_id === undefined || asignacion.punto_acopio_id === null) {
+    return respuestaError("La asignación histórica no tiene un punto de acopio válido.", 409);
   }
 
   const { data: punto, error: puntoError } = await admin

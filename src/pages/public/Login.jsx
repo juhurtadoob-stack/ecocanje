@@ -65,7 +65,7 @@ function Login() {
           profileError
         )
 
-        await supabase.auth.signOut()
+        await supabase.auth.signOut({ scope: 'local' })
 
         setError(
           'No se pudo obtener la información de tu cuenta.'
@@ -94,7 +94,7 @@ function Login() {
         return
       }
 
-      await supabase.auth.signOut()
+      await supabase.auth.signOut({ scope: 'local' })
 
       setError(
         'El rol de esta cuenta no está configurado correctamente.'
