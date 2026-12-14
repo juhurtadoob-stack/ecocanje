@@ -51,6 +51,18 @@ function AttendantLayout({ children }) {
               Reciclajes
             </NavLink>
 
+            <NavLink to="/encargado/inventario-residuos">
+              Inventario de residuos
+            </NavLink>
+
+            <NavLink to="/encargado/entregas-materiales">
+              Entregas de materiales
+            </NavLink>
+
+            <NavLink to="/encargado/historial-entregas">
+              Historial de entregas
+            </NavLink>
+
           </nav>
 
 

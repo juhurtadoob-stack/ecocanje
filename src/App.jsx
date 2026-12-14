@@ -48,6 +48,7 @@ import AttendantDashboard from './pages/attendant/Dashboard'
 import Escanear from './pages/attendant/Escanear'
 import RegistrarReciclaje from './pages/attendant/RegistrarReciclaje'
 import AttendantReciclajes from './pages/attendant/Reciclajes'
+import { WasteInventory, WasteDeliveries, WasteRecyclers } from './components/recycling/WasteControl'
 
 // =====================================================
 // PÁGINAS DE ADMINISTRADOR
@@ -62,6 +63,7 @@ import Materiales from './pages/admin/Materiales'
 import AdminPuntosAcopio from './pages/admin/PuntosAcopio'
 import Pedidos from './pages/admin/Pedidos'
 import Reciclajes from './pages/admin/Reciclajes'
+import Finanzas from './pages/admin/Finanzas'
 
 
 function App() {
@@ -374,6 +376,33 @@ function App() {
           }
         />
 
+        <Route
+          path="/encargado/inventario-residuos"
+          element={
+            <ProtectedRoute allowedRoles={['encargado']}>
+              <AttendantLayout><WasteInventory isAdmin={false} /></AttendantLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/encargado/entregas-materiales"
+          element={
+            <ProtectedRoute allowedRoles={['encargado']}>
+              <AttendantLayout><WasteDeliveries isAdmin={false} /></AttendantLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/encargado/historial-entregas"
+          element={
+            <ProtectedRoute allowedRoles={['encargado']}>
+              <AttendantLayout><WasteDeliveries isAdmin={false} historyOnly /></AttendantLayout>
+            </ProtectedRoute>
+          }
+        />
+
 
         {/* =====================================================
             PANEL DEL ADMINISTRADOR
@@ -481,6 +510,44 @@ function App() {
             <ProtectedRoute allowedRoles={['administrador']}>
               <AdminLayout>
                 <Reciclajes />
+              </AdminLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/reciclajes/inventario"
+          element={
+            <ProtectedRoute allowedRoles={['administrador']}>
+              <AdminLayout><WasteInventory isAdmin /></AdminLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/reciclajes/entregas"
+          element={
+            <ProtectedRoute allowedRoles={['administrador']}>
+              <AdminLayout><WasteDeliveries isAdmin /></AdminLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/reciclajes/gestores"
+          element={
+            <ProtectedRoute allowedRoles={['administrador']}>
+              <AdminLayout><WasteRecyclers /></AdminLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/finanzas"
+          element={
+            <ProtectedRoute allowedRoles={['administrador']}>
+              <AdminLayout>
+                <Finanzas />
               </AdminLayout>
             </ProtectedRoute>
           }

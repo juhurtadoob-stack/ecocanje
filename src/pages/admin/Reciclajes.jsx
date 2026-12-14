@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 
 import { supabase } from '../../lib/supabase'
+import { AdminWasteNavigation } from '../../components/recycling/WasteControl'
 
 const ESTADOS = [
   'todos',
@@ -167,6 +168,8 @@ function Reciclajes() {
 
   return (
     <div className="admin-recyclings-page">
+
+      <AdminWasteNavigation />
 
       <section className="admin-recyclings-hero">
 

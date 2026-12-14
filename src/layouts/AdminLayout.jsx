@@ -1,8 +1,31 @@
-import { NavLink, useNavigate } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
 function AdminLayout({ children }) {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const [mostrarMenuCatalogo, setMostrarMenuCatalogo] = useState(false)
+  const catalogoRef = useRef(null)
+  const catalogoActivo = pathname === '/admin/productos' || pathname === '/admin/categorias'
+
+  useEffect(() => {
+    const manejarClickFuera = (event) => {
+      if (catalogoRef.current && !catalogoRef.current.contains(event.target)) {
+        setMostrarMenuCatalogo(false)
+      }
+    }
+
+    document.addEventListener('mousedown', manejarClickFuera)
+    return () => document.removeEventListener('mousedown', manejarClickFuera)
+  }, [])
+
+  const alternarMenuCatalogo = (event) => {
+    event.preventDefault()
+    setMostrarMenuCatalogo((estadoActual) => !estadoActual)
+  }
+
+  const cerrarMenuCatalogo = () => setMostrarMenuCatalogo(false)
 
   const handleLogout = async () => {
     const { error } = await supabase.auth.signOut({ scope: 'local' })
@@ -47,13 +70,28 @@ function AdminLayout({ children }) {
               Usuarios
             </NavLink>
 
-            <NavLink to="/admin/productos">
-              Productos
-            </NavLink>
+            <div className="user-navbar-dropdown admin-navbar-dropdown" ref={catalogoRef}>
+              <button
+                type="button"
+                className={`user-navbar-dropdown-trigger admin-navbar-dropdown-trigger${catalogoActivo || mostrarMenuCatalogo ? ' user-navbar-dropdown-trigger-active' : ''}`}
+                onClick={alternarMenuCatalogo}
+                aria-expanded={mostrarMenuCatalogo}
+                aria-haspopup="true"
+              >
+                Catálogo
+              </button>
 
-            <NavLink to="/admin/categorias">
-              Categorías
-            </NavLink>
+              {mostrarMenuCatalogo && (
+                <div className="user-navbar-dropdown-menu user-navbar-dropdown-menu-open">
+                  <NavLink to="/admin/productos" className="user-navbar-dropdown-item" onClick={cerrarMenuCatalogo}>
+                    Productos
+                  </NavLink>
+                  <NavLink to="/admin/categorias" className="user-navbar-dropdown-item" onClick={cerrarMenuCatalogo}>
+                    Categorías
+                  </NavLink>
+                </div>
+              )}
+            </div>
 
             <NavLink to="/admin/beneficios">
               Beneficios
@@ -73,6 +111,10 @@ function AdminLayout({ children }) {
 
             <NavLink to="/admin/reciclajes">
               Reciclajes
+            </NavLink>
+
+            <NavLink to="/admin/finanzas">
+              Finanzas
             </NavLink>
 
           </nav>
